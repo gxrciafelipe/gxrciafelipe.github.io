@@ -1,25 +1,6 @@
 /* ========== THEME COLORS ========== */
-/* Light mode is the default; body.dark-mode swaps the same variables */
+/* Dark mode is the default; body.light-mode swaps the same variables */
 :root {
-  --bg: #f4f6f9;
-  --surface: rgba(255, 255, 255, 0.9);
-  --surface-strong: #ffffff;
-  --border: #d9e0e8;
-  --text: #1c2530;
-  --muted: #56636f;
-  --accent: #0a7a52;
-  --accent-hover: #086341;
-  --accent-soft: rgba(10, 122, 82, 0.1);
-  --on-accent: #ffffff;
-  --header-bg: rgba(244, 246, 249, 0.85);
-  --rain: #0a7a52;
-  --rain-opacity: 0.2;
-  --shadow: 0 8px 24px rgba(28, 37, 48, 0.08);
-  --font-sans: "Inter", Arial, Helvetica, sans-serif;
-  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
-}
-
-body.dark-mode {
   --bg: #0b0f14;
   --surface: rgba(16, 22, 29, 0.88);
   --surface-strong: #121922;
@@ -34,6 +15,25 @@ body.dark-mode {
   --rain: #3fd68f;
   --rain-opacity: 0.32;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --font-sans: "Inter", Arial, Helvetica, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+
+body.light-mode {
+  --bg: #f4f6f9;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-strong: #ffffff;
+  --border: #d9e0e8;
+  --text: #1c2530;
+  --muted: #56636f;
+  --accent: #0a7a52;
+  --accent-hover: #086341;
+  --accent-soft: rgba(10, 122, 82, 0.1);
+  --on-accent: #ffffff;
+  --header-bg: rgba(244, 246, 249, 0.85);
+  --rain: #0a7a52;
+  --rain-opacity: 0.2;
+  --shadow: 0 8px 24px rgba(28, 37, 48, 0.08);
 }
 
 /* ========== GLOBAL STYLES ========== */
@@ -235,8 +235,12 @@ nav .nav-links a[aria-current="page"] {
 }
 
 /* Lighter moon so it stays visible on the dark knob */
-body.dark-mode .theme-switch .moon img {
+.theme-switch .moon img {
   filter: brightness(2.2);
+}
+
+body.light-mode .theme-switch .moon img {
+  filter: none;
 }
 
 /* Slide the circle when checked */
@@ -486,8 +490,12 @@ main {
 }
 
 /* The icon files are drawn in the light-mode green; this brightens them to the dark-mode green */
-body.dark-mode .hobby-icon img {
+.hobby-icon img {
   filter: brightness(1.75);
+}
+
+body.light-mode .hobby-icon img {
+  filter: none;
 }
 
 /* ========== PROJECTS PAGE STYLES ========== */
