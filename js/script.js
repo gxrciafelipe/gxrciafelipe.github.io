@@ -10,31 +10,21 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // ========== THEME TOGGLER FUNCTIONS ==========
 /**
- * Apply theme based on localStorage, defaulting to dark mode if nothing is saved
+ * The CSS is dark by default, so only a saved "light" choice needs to change anything
  */
 function loadTheme() {
-  const savedTheme = localStorage.getItem('theme');
+  const isLight = localStorage.getItem('theme') === 'light';
 
-  if (savedTheme !== 'light') {
-    document.body.classList.add('dark-mode');
-    themeToggleBtn.checked = true; // Set toggle to "moon"
-  } else {
-    document.body.classList.remove('dark-mode');
-    themeToggleBtn.checked = false; // Set toggle to "sun"
-  }
+  document.body.classList.toggle('light-mode', isLight);
+  themeToggleBtn.checked = !isLight; // checked = "moon", unchecked = "sun"
 }
 
 /**
- * Toggle dark mode and save preference
+ * Toggle light mode and save preference
  */
 function toggleTheme() {
-  document.body.classList.toggle('dark-mode');
-
-  if (document.body.classList.contains('dark-mode')) {
-    localStorage.setItem('theme', 'dark');
-  } else {
-    localStorage.setItem('theme', 'light');
-  }
+  const isLight = document.body.classList.toggle('light-mode');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
 
   // The static version of the rain has to be redrawn in the new color
   if (reduceMotion.matches) drawStaticRain();
