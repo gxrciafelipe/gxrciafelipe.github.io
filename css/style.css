@@ -366,6 +366,14 @@ main {
 }
 
 /* ========== ABOUT / SKILLS ========== */
+/* Small label above each group of skills */
+.card h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 14px 0 8px;
+}
+
 .tag-list {
   list-style: none;
   display: flex;
